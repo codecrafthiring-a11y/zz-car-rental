@@ -217,7 +217,7 @@ function handleBooking(event) {
     bookingForm.append('driver', driverPref);
     bookingForm.append('email', 'book.zzcarrental@gmail.com');
 
-    fetch('https://getform.io/f/bpmulxwa', {
+    fetch('https://getform.io/f/1hbk1ji9tef', {
         method: 'POST',
         body: bookingForm
     })
