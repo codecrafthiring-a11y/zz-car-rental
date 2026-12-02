@@ -202,11 +202,12 @@ function handleBooking(event) {
     const bookingDetails = `Booking Request:
 - Pickup: ${pickup} on ${pickupDate} at ${pickupTime}
 - Drop-off: ${dropoff} on ${returnDate} at ${returnTime}
-- Vehicle: ${vehiclePref || 'Any available'}
+- Vehicle: ${vehiclePref || 'Any available'}`;
 
-Your booking request has been submitted. Our team will confirm your reservation shortly.`;
+    const emailSubject = 'Z&Z Car Rental - Booking Request';
+    const emailBody = encodeURIComponent(bookingDetails);
+    window.location.href = `mailto:book.zzcarrental@gmail.com?subject=${encodeURIComponent(emailSubject)}&body=${emailBody}`;
 
-    alert(bookingDetails);
     event.target.reset();
 }
 
