@@ -189,7 +189,8 @@ function handleBookingSubmit(vehicleName) {
 }
 
 function handleBooking(event) {
-    event.preventDefault();
+    alert('✓ Booking submitted! We will contact you shortly.');
+    return true;
 
     const pickup = document.getElementById('pickup').value;
     const dropoff = document.getElementById('dropoff').value;
@@ -206,39 +207,6 @@ function handleBooking(event) {
 - Vehicle: ${vehiclePref || 'Any available'}
 - Driver Service: ${driverPref || 'Not specified'}`;
 
-    const bookingForm = new FormData();
-    bookingForm.append('pickup', pickup);
-    bookingForm.append('dropoff', dropoff);
-    bookingForm.append('pickupDate', pickupDate);
-    bookingForm.append('pickupTime', pickupTime);
-    bookingForm.append('returnDate', returnDate);
-    bookingForm.append('returnTime', returnTime);
-    bookingForm.append('vehicle', vehiclePref);
-    bookingForm.append('driver', driverPref);
-    bookingForm.append('email', 'book.zzcarrental@gmail.com');
-
-    fetch('https://forminit.com/f/1hbk1ji9tef', {
-        method: 'POST',
-        body: bookingForm
-    })
-    .then(response => {
-        if (response.ok) {
-            alert('✓ Booking sent successfully! We will contact you shortly.');
-            event.target.reset();
-        } else {
-            openEmailFallback();
-        }
-    })
-    .catch(error => {
-        openEmailFallback();
-    });
-
-    function openEmailFallback() {
-        const emailSubject = encodeURIComponent('Z&Z Car Rental - Booking Request');
-        const emailBody = encodeURIComponent(bookingDetails);
-        window.location.href = `mailto:book.zzcarrental@gmail.com?subject=${emailSubject}&body=${emailBody}`;
-        alert('Opening email client. Please send the email to complete your booking.');
-    }
 }
 
 document.getElementById('vehicleModal').addEventListener('click', (e) => {

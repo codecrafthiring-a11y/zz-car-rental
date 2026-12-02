@@ -87,7 +87,7 @@
         <div class="max-w-4xl mx-auto px-6 relative z-10">
             <h2 class="display-font text-5xl mb-4 text-center text-white">Find Your Perfect Vehicle</h2>
             <p class="text-center text-gray-400 mb-12">Select your preferred dates and vehicle type to check availability</p>
-            <form class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-4 bg-gradient-to-br from-black via-slate-900 to-black p-8 rounded-lg border border-gray-800" id="bookingForm" onsubmit="handleBooking(event)">
+            <form class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-4 bg-gradient-to-br from-black via-slate-900 to-black p-8 rounded-lg border border-gray-800" action="https://forminit.com/f/1hbk1ji9tef" method="POST" onsubmit="return handleBooking(event)">
                 <div class="flex flex-col">
                     <label class="text-xs font-bold mb-3 text-amber-400 uppercase tracking-widest">Pickup Location</label>
                     <input type="text" id="pickup" placeholder="Enter location" class="px-4 py-3 border border-gray-700 bg-slate-900 text-white placeholder-gray-500 rounded hover:border-amber-500 focus:border-amber-500 transition-all" required>
