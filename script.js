@@ -191,7 +191,7 @@ function handleBookingSubmit(vehicleName) {
 function handleBooking(event) {
     alert('✓ Booking submitted! Opening Messenger to chat with us.');
     setTimeout(() => {
-        window.location.href = 'https://m.me/61595236508701';
+        window.location.href = 'https://m.me/1350293488167961';
     }, 500);
     return true;
 }
