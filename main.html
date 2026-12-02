@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="claude:viewport-fit-sides" content="cover">
+    <title>Z&Z Car Rental</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-black text-white">
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 px-6 py-6 z-50 transition-all duration-300" style="background: rgba(10, 10, 10, 0); backdrop-filter: none;">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center">
+                <img src="logo.png" alt="Z&Z Car Rental" class="h-24 w-auto hover:opacity-80 transition-opacity">
+            </div>
+            <ul class="nav-links hidden lg:flex gap-12 list-none items-center">
+                <li><a href="#home" class="text-white text-sm font-medium hover:text-amber-500 transition-colors relative">Home</a></li>
+                <li><a href="#fleet-section" class="text-white text-sm font-medium hover:text-amber-500 transition-colors relative">Our Fleet</a></li>
+                <li><a href="#services-section" class="text-white text-sm font-medium hover:text-amber-500 transition-colors relative">Services</a></li>
+                <li><a href="#about" class="text-white text-sm font-medium hover:text-amber-500 transition-colors relative">About Us</a></li>
+                <li><a href="#contact" class="text-white text-sm font-medium hover:text-amber-500 transition-colors relative">Contact</a></li>
+                <li><button class="cta-contact" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">Contact Us</button></li>
+            </ul>
+            <button class="menu-toggle lg:hidden text-white text-2xl">☰</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden pt-12" style="background-image: url('hero-bg.png'); background-attachment: fixed; background-position: center; background-size: cover; background-repeat: no-repeat;">
+        <!-- Dark Gradient Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-b from-black/50 via-black/40 to-black/60 z-0"></div>
+
+        <!-- Animated Light Rays -->
+        <div class="absolute inset-0 opacity-20 pointer-events-none z-1">
+            <div class="absolute top-0 left-1/4 w-96 h-96 bg-amber-900 rounded-full mix-blend-screen filter blur-3xl opacity-30 animate-pulse"></div>
+        </div>
+
+        <!-- Content Overlay -->
+        <div class="hero-content relative z-10 text-center px-6 max-w-3xl fade-in-up">
+            <h1 class="hero-title text-white mb-8 drop-shadow-2xl">
+                <span class="block mb-3">DRIVE</span>
+                <span class="block">BEYOND ORDINARY</span>
+            </h1>
+            <p class="text-gray-200 text-xl mb-10 leading-relaxed drop-shadow-lg max-w-xl mx-auto">
+                Your journey deserves more than an ordinary ride. Discover unparalleled comfort, timeless style, and ultimate freedom with Z&Z Car Rental.
+            </p>
+            <div class="flex gap-5 justify-center flex-wrap mb-20 fade-in-scale">
+                <button class="cta-primary" onclick="document.getElementById('fleet-section').scrollIntoView({behavior: 'smooth'})">Explore Our Fleet</button>
+                <button class="cta-secondary" onclick="document.getElementById('booking-section').scrollIntoView({behavior: 'smooth'})">Book Your Ride</button>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="scroll-indicator absolute bottom-10 left-1/2 transform -translate-x-1/2 bounce-anim z-20">
+            <svg class="w-7 h-7 stroke-amber-500 fill-none drop-shadow" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 5v14M19 18l-7 7-7-7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="booking-section" class="bg-gradient-to-b from-slate-950 to-black py-20 border-t border-b border-gray-800 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-30 pointer-events-none">
+            <div class="absolute top-20 left-10 w-72 h-72 bg-amber-900 rounded-full mix-blend-screen filter blur-3xl opacity-20"></div>
+            <div class="absolute bottom-20 right-10 w-72 h-72 bg-amber-900 rounded-full mix-blend-screen filter blur-3xl opacity-20"></div>
+        </div>
+        <div class="max-w-4xl mx-auto px-6 relative z-10">
+            <h2 class="display-font text-5xl mb-4 text-center text-white">Find Your Perfect Vehicle</h2>
+            <p class="text-center text-gray-400 mb-12">Select your preferred dates and vehicle type to check availability</p>
+            <form class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-4 bg-gradient-to-br from-black via-slate-900 to-black p-8 rounded-lg border border-gray-800" onsubmit="handleBooking(event)">
+                <div class="flex flex-col">
+                    <label class="text-xs font-bold mb-3 text-amber-400 uppercase tracking-widest">Pickup Location</label>
+                    <input type="text" id="pickup" placeholder="Enter location" class="px-4 py-3 border border-gray-700 bg-slate-900 text-white placeholder-gray-500 rounded hover:border-amber-500 focus:border-amber-500 transition-all" required>
+                </div>
+                <div class="flex flex-col">
+                    <label class="text-xs font-bold mb-3 text-amber-400 uppercase tracking-widest">Drop-off Location</label>
+                    <input type="text" id="dropoff" placeholder="Enter location" class="px-4 py-3 border border-gray-700 bg-slate-900 text-white placeholder-gray-500 rounded hover:border-amber-500 focus:border-amber-500 transition-all" required>
+                </div>
+                <div class="flex flex-col">
+                    <label class="text-xs font-bold mb-3 text-amber-400 uppercase tracking-widest">Pickup Date</label>
+                    <input type="date" id="pickup-date" class="px-4 py-3 border border-gray-700 bg-slate-900 text-white rounded hover:border-amber-500 focus:border-amber-500 transition-all" required>
+                </div>
+                <div class="flex flex-col">
+                    <label class="text-xs font-bold mb-3 text-amber-400 uppercase tracking-widest">Pickup Time</label>
+                    <input type="time" id="pickup-time" class="px-4 py-3 border border-gray-700 bg-slate-900 text-white rounded hover:border-amber-500 focus:border-amber-500 transition-all" required>
+                </div>
+                <div class="flex flex-col">
+                    <label class="text-xs font-bold mb-3 text-amber-400 uppercase tracking-widest">Return Date</label>
+                    <input type="date" id="return-date" class="px-4 py-3 border border-gray-700 bg-slate-900 text-white rounded hover:border-amber-500 focus:border-amber-500 transition-all" required>
+                </div>
+                <div class="flex flex-col">
+                    <label class="text-xs font-bold mb-3 text-amber-400 uppercase tracking-widest">Return Time</label>
+                    <input type="time" id="return-time" class="px-4 py-3 border border-gray-700 bg-slate-900 text-white rounded hover:border-amber-500 focus:border-amber-500 transition-all" required>
+                </div>
+                <div class="flex flex-col">
+                    <label class="text-xs font-bold mb-3 text-amber-400 uppercase tracking-widest">Vehicle Preference</label>
+                    <select id="vehicle-pref" class="px-4 py-3 border border-gray-700 bg-slate-900 text-white rounded hover:border-amber-500 focus:border-amber-500 transition-all">
+                        <option value="">Any Vehicle</option>
+                        <option value="Economy">Compact Economy</option>
+                        <option value="Sedan">Executive Sedan</option>
+                        <option value="SUV">Premium SUV</option>
+                    </select>
+                </div>
+                <button type="submit" class="lg:col-span-3 md:col-span-2 cta-primary">Check Availability</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services-section" class="bg-gradient-to-b from-slate-950 to-black py-32 px-6 border-t border-gray-800 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20 pointer-events-none">
+            <div class="absolute top-0 left-1/2 w-96 h-96 bg-amber-900 rounded-full mix-blend-screen filter blur-3xl opacity-30 -translate-x-1/2"></div>
+        </div>
+        <div class="max-w-5xl mx-auto relative z-10">
+            <h2 class="display-font text-5xl mb-6 text-center text-white">Our Premium Services</h2>
+            <p class="text-center text-gray-400 mb-16 text-lg">Comprehensive solutions for all your automotive needs</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="service-card">
+                    <div class="text-6xl mb-6 text-amber-500 transform transition-transform hover:scale-110">🚗</div>
+                    <h3 class="display-font text-2xl text-white mb-4">Premium Rentals</h3>
+                    <p class="text-gray-400 leading-relaxed">Premium vehicles available for daily, weekly, or monthly rentals. Choose from our curated fleet of luxury cars with impeccable service.</p>
+                </div>
+                <div class="service-card">
+                    <div class="text-6xl mb-6 text-amber-500 transform transition-transform hover:scale-110">🛡️</div>
+                    <h3 class="display-font text-2xl text-white mb-4">Insurance & Protection</h3>
+                    <p class="text-gray-400 leading-relaxed">Comprehensive insurance coverage and damage protection options available for all our vehicles, ensuring complete peace of mind.</p>
+                </div>
+                <div class="service-card">
+                    <div class="text-6xl mb-6 text-amber-500 transform transition-transform hover:scale-110">🎯</div>
+                    <h3 class="display-font text-2xl text-white mb-4">24/7 Support</h3>
+                    <p class="text-gray-400 leading-relaxed">Round-the-clock customer support and roadside assistance for peace of mind during your journey. Always there for you.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fleet Section -->
+    <section id="fleet-section" class="py-32 px-6 max-w-7xl mx-auto relative">
+        <div class="text-center mb-16">
+            <h2 class="display-font text-5xl text-white mb-4">Our Premium Fleet</h2>
+            <p class="text-gray-400 text-lg max-w-2xl mx-auto">Carefully curated selection of luxury vehicles for every occasion</p>
+        </div>
+        <div class="flex flex-col lg:flex-row justify-between items-center gap-8 mb-16">
+            <div class="flex gap-3 flex-wrap justify-center lg:justify-start w-full lg:w-auto">
+                <button class="filter-btn active" data-filter="all">All Vehicles</button>
+                <button class="filter-btn" data-filter="Economy">Economy</button>
+                <button class="filter-btn" data-filter="Sedan">Sedan</button>
+                <button class="filter-btn" data-filter="SUV">SUV</button>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10" id="fleet-grid">
+            <!-- Vehicles populated by JavaScript -->
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="bg-gradient-to-b from-black to-slate-950 py-32 px-6 border-t border-gray-800 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20 pointer-events-none">
+            <div class="absolute bottom-20 right-10 w-96 h-96 bg-amber-900 rounded-full mix-blend-screen filter blur-3xl opacity-30"></div>
+        </div>
+        <div class="max-w-5xl mx-auto relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="display-font text-5xl mb-8 text-white">Premium Service Excellence</h2>
+                    <p class="text-gray-300 mb-6 leading-relaxed text-lg">Z&Z Car Rental has been delivering luxury transportation experiences for over a decade. We believe that every journey should be exceptional, comfortable, and unforgettable.</p>
+                    <p class="text-gray-400 mb-10 leading-relaxed">Our fleet of meticulously maintained vehicles, combined with our unwavering commitment to customer service, makes us the premier choice for discerning travelers.</p>
+                    <div class="space-y-5">
+                        <div class="flex gap-5 items-start group">
+                            <span class="text-amber-500 text-2xl flex-shrink-0 group-hover:scale-125 transition-transform">✓</span>
+                            <div>
+                                <strong class="text-white block text-lg">Premium Fleet</strong>
+                                <p class="text-gray-400 text-sm mt-2">Newest vehicles, impeccably maintained with 5-star comfort</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-5 items-start group">
+                            <span class="text-amber-500 text-2xl flex-shrink-0 group-hover:scale-125 transition-transform">✓</span>
+                            <div>
+                                <strong class="text-white block text-lg">24/7 Support</strong>
+                                <p class="text-gray-400 text-sm mt-2">Round-the-clock customer assistance and roadside help</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-5 items-start group">
+                            <span class="text-amber-500 text-2xl flex-shrink-0 group-hover:scale-125 transition-transform">✓</span>
+                            <div>
+                                <strong class="text-white block text-lg">Flexible Bookings</strong>
+                                <p class="text-gray-400 text-sm mt-2">Easy modifications, cancellations, and extensions anytime</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image-box h-96 flex items-center justify-center text-8xl">🏎️</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <div class="absolute top-0 right-1/4 w-96 h-96 bg-amber-900 rounded-full mix-blend-screen filter blur-3xl opacity-30"></div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 py-16 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+                <div>
+                    <h3 class="display-font text-xl text-amber-400 mb-6 tracking-wide">Z&Z Car Rental</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Your gateway to luxury automotive experiences with premium vehicles and world-class service.</p>
+                    <div class="mt-6 flex gap-4">
+                        <a href="#" class="inline-block p-2 bg-gray-800 hover:bg-amber-500 rounded transition-all">📱</a>
+                        <a href="#" class="inline-block p-2 bg-gray-800 hover:bg-amber-500 rounded transition-all">📧</a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="display-font text-lg text-amber-400 mb-6 tracking-wide">Navigation</h3>
+                    <ul class="space-y-3 text-gray-400 text-sm">
+                        <li><a href="#home" class="hover:text-amber-500 transition-colors inline-block">→ Home</a></li>
+                        <li><a href="#fleet-section" class="hover:text-amber-500 transition-colors inline-block">→ Our Fleet</a></li>
+                        <li><a href="#services-section" class="hover:text-amber-500 transition-colors inline-block">→ Services</a></li>
+                        <li><a href="#about" class="hover:text-amber-500 transition-colors inline-block">→ About Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="display-font text-lg text-amber-400 mb-6 tracking-wide">Our Location</h3>
+                    <div class="space-y-3 text-gray-400 text-sm">
+                        <p class="flex items-center gap-2">📍 <span>San Vicente, Santo Tomas<br/>Batangas, Philippines</span></p>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="display-font text-lg text-amber-400 mb-6 tracking-wide">Get In Touch</h3>
+                    <ul class="space-y-3 text-gray-400 text-sm">
+                        <li><a href="tel:7579876" class="flex items-center gap-2 hover:text-amber-500 transition-colors">📞 7579876</a></li>
+                        <li><a href="tel:09610667176" class="flex items-center gap-2 hover:text-amber-500 transition-colors">📱 09610667176</a></li>
+                        <li><a href="mailto:book.zzcarrental@gmail.com" class="flex items-center gap-2 hover:text-amber-500 transition-colors">✉️ book.zzcarrental@gmail.com</a></li>
+                        <li><a href="https://www.facebook.com/profile.php?id=61595236508701" target="_blank" class="flex items-center gap-2 hover:text-amber-500 transition-colors">f Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-10 text-center">
+                <p class="text-gray-500 text-sm mb-3">Premium Luxury Car Rental Services</p>
+                <p class="text-gray-600 text-xs">&copy; 2024 Z&Z Car Rental. All rights reserved. | Designed for Excellence</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Vehicle Detail Modal -->
+    <div class="modal" id="vehicleModal">
+        <div class="modal-content">
+            <button class="absolute top-6 right-6 text-white text-4xl hover:text-amber-500 transition-all transform hover:scale-110" onclick="closeModal()">×</button>
+            <div class="mb-8">
+                <div class="text-xs text-amber-400 font-bold uppercase tracking-widest mb-3" id="modal-category"></div>
+                <h2 class="display-font text-5xl text-white" id="modal-title"></h2>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 mb-8">
+                <div class="h-80 bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center text-7xl rounded-lg border-2 border-gray-700 overflow-hidden" id="modal-image"></div>
+                <div class="space-y-5">
+                    <div class="border-b border-gray-700 pb-5 group">
+                        <div class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-2">Transmission</div>
+                        <div class="text-white text-lg group-hover:text-amber-400 transition-colors" id="modal-transmission"></div>
+                    </div>
+                    <div class="border-b border-gray-700 pb-5 group">
+                        <div class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-2">Passengers</div>
+                        <div class="text-white text-lg group-hover:text-amber-400 transition-colors" id="modal-passengers"></div>
+                    </div>
+                    <div class="border-b border-gray-700 pb-5 group">
+                        <div class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-2">Fuel Type</div>
+                        <div class="text-white text-lg group-hover:text-amber-400 transition-colors" id="modal-fuel"></div>
+                    </div>
+                    <div class="border-b border-gray-700 pb-5 group">
+                        <div class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-2">Daily Rate</div>
+                        <div class="text-white text-2xl font-bold text-amber-400" id="modal-price"></div>
+                    </div>
+                </div>
+            </div>
+            <p class="text-gray-300 mb-8 leading-relaxed text-lg" id="modal-description"></p>
+            <div class="mb-10">
+                <h4 class="text-sm font-bold text-amber-400 uppercase tracking-widest mb-5">Premium Features & Amenities</h4>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-3" id="modal-features"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-4 pt-6 border-t border-gray-700">
+                <button class="cta-secondary" onclick="closeModal()">Close</button>
+                <button class="cta-primary" onclick="bookVehicle()">Book Now</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

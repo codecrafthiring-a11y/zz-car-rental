@@ -1,0 +1,190 @@
+const vehicles = [
+    {
+        id: 1,
+        name: "Compact Economy",
+        category: "Economy",
+        emoji: "🚗",
+        transmission: "Automatic",
+        passengers: 5,
+        fuel: "Petrol",
+        price: "₱1,750/day",
+        description: "Perfect for city driving and budget-conscious travelers. Fuel-efficient and easy to maneuver.",
+        features: ["Bluetooth", "USB Charging", "Air Conditioning", "Power Steering"]
+    },
+    {
+        id: 2,
+        name: "Executive Sedan",
+        category: "Sedan",
+        emoji: "🚙",
+        image: "changan.jpg",
+        transmission: "Automatic",
+        passengers: 5,
+        fuel: "Diesel",
+        price: "₱3,250/day",
+        description: "Sophisticated and comfortable sedan for business and leisure travel. Premium interior with modern amenities.",
+        features: ["Leather Seats", "Cruise Control", "Bluetooth", "Backup Camera", "Premium Sound System"]
+    },
+    {
+        id: 3,
+        name: "Premium SUV",
+        category: "SUV",
+        emoji: "🚐",
+        transmission: "Automatic",
+        passengers: 7,
+        fuel: "Diesel",
+        price: "₱4,250/day",
+        description: "Spacious and commanding presence. Ideal for families and group travel with enhanced comfort and safety.",
+        features: ["All-Wheel Drive", "Leather Interior", "Panoramic Sunroof", "360° Camera", "Advanced Safety"]
+    }
+];
+
+let currentFilter = 'all';
+let selectedVehicle = null;
+
+document.addEventListener('DOMContentLoaded', () => {
+    renderFleet();
+    setupFilterButtons();
+    setupNavbar();
+    setMinDates();
+});
+
+function renderFleet(filter = 'all') {
+    const grid = document.getElementById('fleet-grid');
+    grid.innerHTML = '';
+
+    const filtered = filter === 'all' ? vehicles : vehicles.filter(v => v.category === filter);
+
+    filtered.forEach(vehicle => {
+        const card = document.createElement('div');
+        card.className = 'vehicle-card';
+        card.innerHTML = `
+            <div class="vehicle-image">${vehicle.image ? `<img src="${vehicle.image}" alt="${vehicle.name}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">` : vehicle.emoji}</div>
+            <div class="p-6">
+                <div class="text-xs text-amber-500 font-bold uppercase tracking-widest mb-2">${vehicle.category}</div>
+                <div class="display-font text-2xl text-white mb-2">${vehicle.name}</div>
+                <div class="grid grid-cols-2 gap-4 mb-4 text-sm text-gray-400">
+                    <div>
+                        <span class="font-bold text-white block">Transmission</span>
+                        <span>${vehicle.transmission}</span>
+                    </div>
+                    <div>
+                        <span class="font-bold text-white block">Passengers</span>
+                        <span>${vehicle.passengers}</span>
+                    </div>
+                    <div>
+                        <span class="font-bold text-white block">Fuel</span>
+                        <span>${vehicle.fuel}</span>
+                    </div>
+                </div>
+                <div class="display-font text-3xl text-amber-500 mb-4">${vehicle.price}</div>
+                <div class="grid grid-cols-2 gap-2">
+                    <button class="vehicle-btn" onclick="viewDetails(${vehicle.id})">View Details</button>
+                    <button class="vehicle-btn book" onclick="bookVehicleById(${vehicle.id})">Book Now</button>
+                </div>
+            </div>
+        `;
+        grid.appendChild(card);
+    });
+}
+
+function setupFilterButtons() {
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentFilter = btn.dataset.filter;
+            renderFleet(currentFilter);
+        });
+    });
+}
+
+function setupNavbar() {
+    window.addEventListener('scroll', () => {
+        const navbar = document.getElementById('navbar');
+        if (window.scrollY > 50) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    });
+}
+
+function setMinDates() {
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('pickup-date').min = today;
+    document.getElementById('return-date').min = today;
+}
+
+function viewDetails(vehicleId) {
+    selectedVehicle = vehicles.find(v => v.id === vehicleId);
+    if (!selectedVehicle) return;
+
+    document.getElementById('modal-category').textContent = selectedVehicle.category;
+    document.getElementById('modal-title').textContent = selectedVehicle.name;
+    if (selectedVehicle.image) {
+        document.getElementById('modal-image').innerHTML = `<img src="${selectedVehicle.image}" alt="${selectedVehicle.name}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">`;
+    } else {
+        document.getElementById('modal-image').textContent = selectedVehicle.emoji;
+    }
+    document.getElementById('modal-transmission').textContent = selectedVehicle.transmission;
+    document.getElementById('modal-passengers').textContent = `${selectedVehicle.passengers} passengers`;
+    document.getElementById('modal-fuel').textContent = selectedVehicle.fuel;
+    document.getElementById('modal-price').textContent = selectedVehicle.price;
+    document.getElementById('modal-description').textContent = selectedVehicle.description;
+
+    const featuresHtml = selectedVehicle.features.map(f => `<div class="feature-tag">${f}</div>`).join('');
+    document.getElementById('modal-features').innerHTML = featuresHtml;
+
+    document.getElementById('vehicleModal').classList.add('active');
+}
+
+function closeModal() {
+    document.getElementById('vehicleModal').classList.remove('active');
+    selectedVehicle = null;
+}
+
+function bookVehicle() {
+    if (!selectedVehicle) return;
+    handleBookingSubmit(selectedVehicle.name);
+}
+
+function bookVehicleById(vehicleId) {
+    const vehicle = vehicles.find(v => v.id === vehicleId);
+    if (vehicle) {
+        handleBookingSubmit(vehicle.name);
+    }
+}
+
+function handleBookingSubmit(vehicleName) {
+    document.getElementById('vehicle-pref').value = vehicleName;
+    document.getElementById('booking-section').scrollIntoView({ behavior: 'smooth' });
+    closeModal();
+}
+
+function handleBooking(event) {
+    event.preventDefault();
+
+    const pickup = document.getElementById('pickup').value;
+    const dropoff = document.getElementById('dropoff').value;
+    const pickupDate = document.getElementById('pickup-date').value;
+    const pickupTime = document.getElementById('pickup-time').value;
+    const returnDate = document.getElementById('return-date').value;
+    const returnTime = document.getElementById('return-time').value;
+    const vehiclePref = document.getElementById('vehicle-pref').value;
+
+    const bookingDetails = `Booking Request:
+- Pickup: ${pickup} on ${pickupDate} at ${pickupTime}
+- Drop-off: ${dropoff} on ${returnDate} at ${returnTime}
+- Vehicle: ${vehiclePref || 'Any available'}
+
+Your booking request has been submitted. Our team will confirm your reservation shortly.`;
+
+    alert(bookingDetails);
+    event.target.reset();
+}
+
+document.getElementById('vehicleModal').addEventListener('click', (e) => {
+    if (e.target === document.getElementById('vehicleModal')) {
+        closeModal();
+    }
+});
