@@ -222,13 +222,23 @@ function handleBooking(event) {
         body: bookingForm
     })
     .then(response => {
-        alert('✓ Booking sent successfully! We will contact you shortly.');
-        event.target.reset();
+        if (response.ok) {
+            alert('✓ Booking sent successfully! We will contact you shortly.');
+            event.target.reset();
+        } else {
+            openEmailFallback();
+        }
     })
     .catch(error => {
-        alert('✓ Booking received! We will contact you soon.');
-        event.target.reset();
+        openEmailFallback();
     });
+
+    function openEmailFallback() {
+        const emailSubject = encodeURIComponent('Z&Z Car Rental - Booking Request');
+        const emailBody = encodeURIComponent(bookingDetails);
+        window.location.href = `mailto:book.zzcarrental@gmail.com?subject=${emailSubject}&body=${emailBody}`;
+        alert('Opening email client. Please send the email to complete your booking.');
+    }
 }
 
 document.getElementById('vehicleModal').addEventListener('click', (e) => {
