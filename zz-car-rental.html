@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="claude:viewport-fit-sides" content="cover">
+    <title>Z&Z Car Rental</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@300;400;500;600;700&display=swap">
+    <style>
+        :root {
+            --bg-primary: #0A0A0A;
+            --bg-secondary: #151515;
+            --bg-tertiary: #1F1F1F;
+            --accent-gold: #C6A45C;
+            --accent-gold-light: #E0C98A;
+            --accent-gold-dark: #9B8238;
+            --text-primary: #FFFFFF;
+            --text-secondary: #B5B5B5;
+            --border-color: #252525;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-smooth: 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            overflow-x: hidden;
+        }
+
+        .display-font {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: -0.5px;
+        }
+
+        /* Navigation Enhancements */
+        nav {
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .nav-links a {
+            position: relative;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-gold), var(--accent-gold-light));
+            transition: width 0.4s ease-out;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        nav.scrolled {
+            background: rgba(10, 10, 10, 0.98) !important;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(198, 164, 92, 0.2);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Hero Section */
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 50% 20%, rgba(255,255,255,0.2) 0%, transparent 40%),
+                radial-gradient(ellipse at 30% 50%, rgba(198, 164, 92, 0.25) 0%, transparent 55%),
+                radial-gradient(ellipse at 70% 60%, rgba(198, 164, 92, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 100%, rgba(255,255,255,0.1) 0%, transparent 60%);
+            animation: glow 30s ease-in-out infinite;
+            filter: blur(60px);
+            opacity: 0.95;
+            z-index: 0;
+        }
+
+        @keyframes glow {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.85; transform: scale(1.05); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(12px); }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+
+        @keyframes glow-pulse {
+            0%, 100% { box-shadow: 0 0 20px rgba(198, 164, 92, 0.3), 0 0 40px rgba(198, 164, 92, 0.1); }
+            50% { box-shadow: 0 0 30px rgba(198, 164, 92, 0.5), 0 0 60px rgba(198, 164, 92, 0.2); }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 1.2s ease-out forwards;
+        }
+
+        .fade-in-scale {
+            animation: fadeInScale 1s ease-out forwards;
+        }
+
+        .bounce-anim {
+            animation: bounce 2.5s ease-in-out infinite;
+        }
+
+        .hero-title {
+            font-family: 'Arial Black', sans-serif;
+            font-size: clamp(3.5rem, 12vw, 7rem);
+            font-weight: 900;
+            line-height: 0.95;
+            letter-spacing: -2px;
+            text-transform: uppercase;
+            font-style: italic;
+            text-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(198, 164, 92, 0.2);
+            animation: fadeInUp 1.5s ease-out 0.2s backwards;
+        }
+
+        .hero-title .block {
+            display: block;
+            animation: slideInRight 1.5s ease-out backwards;
+        }
+
+        .hero-title .block:nth-child(1) { animation-delay: 0.3s; }
+        .hero-title .block:nth-child(2) { animation-delay: 0.5s; }
+
+        /* Buttons */
+        .cta-primary {
+            padding: 1rem 2.8rem;
+            background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-gold-light) 100%);
+            color: var(--bg-primary);
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: all var(--transition-smooth);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s;
+        }
+
+        .cta-primary:hover::before {
+            left: 100%;
+        }
+
+        .cta-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 40px rgba(198, 164, 92, 0.4), 0 0 30px rgba(198, 164, 92, 0.2);
+        }
+
+        .cta-primary:active {
+            transform: translateY(-2px);
+        }
+
+        .cta-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 2px solid var(--text-primary);
+            padding: 0.9rem 2.5rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all var(--transition-smooth);
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-secondary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(198, 164, 92, 0.2);
+            transition: left 0.5s;
+            z-index: -1;
+        }
+
+        .cta-secondary:hover::before {
+            left: 0;
+        }
+
+        .cta-secondary:hover {
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(198, 164, 92, 0.2);
+        }
+
+        .cta-contact {
+            padding: 0.75rem 1.8rem;
+            background: linear-gradient(135deg, #E63946 0%, #FF4757 100%);
+            color: var(--text-primary);
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all var(--transition-smooth);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-radius: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-contact:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(230, 57, 70, 0.4);
+        }
+
+        /* Form Styling */
+        input, select {
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            transition: all var(--transition);
+            font-family: inherit;
+            border-radius: 2px;
+        }
+
+        input::placeholder {
+            color: rgba(181, 181, 181, 0.6);
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 4px rgba(198, 164, 92, 0.15), inset 0 0 10px rgba(198, 164, 92, 0.05);
+            background: linear-gradient(135deg, #1a1a1a 0%, var(--bg-tertiary) 100%);
+        }
+
+        /* Filter Buttons */
+        .filter-btn {
+            padding: 0.65rem 1.5rem;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all var(--transition);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-radius: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .filter-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(198, 164, 92, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+            box-shadow: 0 4px 15px rgba(198, 164, 92, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-gold-light) 100%);
+            color: var(--bg-primary);
+            border-color: var(--accent-gold);
+            box-shadow: 0 6px 25px rgba(198, 164, 92, 0.4);
+        }
+
+        /* Fleet Cards */
+        .vehicle-card {
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            transition: all var(--transition-smooth);
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+            border-radius: 4px;
+        }
+
+        .vehicle-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(198, 164, 92, 0.1) 0%, transparent 70%);
+            transition: all 0.6s ease-out;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .vehicle-card:hover::before {
+            top: -20%;
+            right: -20%;
+        }
+
+        .vehicle-card:hover {
+            border-color: var(--accent-gold);
+            transform: translateY(-12px);
+            box-shadow: 0 20px 50px rgba(198, 164, 92, 0.25), 0 0 40px rgba(198, 164, 92, 0.1);
+        }
+
+        .vehicle-image {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, #252525 0%, #1a1a1a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .vehicle-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease-out;
+        }
+
+        .vehicle-card:hover .vehicle-image img {
+            transform: scale(1.08) rotate(0.5deg);
+        }
+
+        .vehicle-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(198, 164, 92, 0.3) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity var(--transition-smooth);
+        }
+
+        .vehicle-card:hover .vehicle-image::after {
+            opacity: 1;
+        }
+
+        .vehicle-btn {
+            padding: 0.8rem;
+            background: transparent;
+            color: var(--accent-gold);
+            border: 2px solid var(--accent-gold);
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.85rem;
+            transition: all var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-radius: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vehicle-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--accent-gold);
+            z-index: -1;
+            transition: left 0.4s ease-out;
+        }
+
+        .vehicle-btn:hover {
+            color: var(--bg-primary);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(198, 164, 92, 0.3);
+        }
+
+        .vehicle-btn:hover::before {
+            left: 0;
+        }
+
+        .vehicle-btn.book {
+            background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-gold-light) 100%);
+            color: var(--bg-primary);
+            border-color: transparent;
+        }
+
+        .vehicle-btn.book:hover {
+            box-shadow: 0 8px 25px rgba(198, 164, 92, 0.4);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            overflow-y: auto;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeInScale 0.4s ease-out;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+            max-width: 700px;
+            width: 100%;
+            padding: 2.5rem;
+            position: relative;
+            border: 2px solid var(--border-color);
+            border-radius: 4px;
+            animation: slideIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(198, 164, 92, 0.1);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .feature-tag {
+            padding: 0.65rem 1.2rem;
+            background: var(--bg-primary);
+            border: 2px solid var(--border-color);
+            font-size: 0.85rem;
+            color: var(--text-primary);
+            text-align: center;
+            border-radius: 2px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            transition: all var(--transition);
+        }
+
+        .feature-tag:hover {
+            border-color: var(--accent-gold);
+            background: rgba(198, 164, 92, 0.1);
+            color: var(--accent-gold);
+        }
+
+        /* Services Section Enhancements */
+        .service-card {
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            padding: 2rem;
+            border-radius: 4px;
+            transition: all var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-gold), var(--accent-gold-light));
+            transition: left 0.5s ease-out;
+        }
+
+        .service-card:hover::before {
+            left: 100%;
+        }
+
+        .service-card:hover {
+            border-color: var(--accent-gold);
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(198, 164, 92, 0.2), 0 0 30px rgba(198, 164, 92, 0.1);
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            transition: color var(--transition);
+        }
+
+        .service-card:hover h3 {
+            color: var(--accent-gold);
+        }
+
+        /* About Section */
+        .about-image-box {
+            background: linear-gradient(135deg, #252525 0%, #1a1a1a 100%);
+            border: 2px solid var(--border-color);
+            border-radius: 4px;
+            transition: all var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-image-box:hover {
+            border-color: var(--accent-gold);
+            box-shadow: 0 15px 40px rgba(198, 164, 92, 0.2);
+        }
+
+        .about-image-box::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(198, 164, 92, 0.1) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity var(--transition);
+        }
+
+        .about-image-box:hover::after {
+            opacity: 1;
+        }
+
+        /* Footer Enhancements */
+        footer {
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            border-top: 2px solid var(--border-color);
+        }
+
+        footer h3 {
+            position: relative;
+            padding-bottom: 0.75rem;
+            font-size: 1.1rem;
+            transition: color var(--transition);
+        }
+
+        footer h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-gold), var(--accent-gold-light));
+            transition: width 0.5s ease-out;
+        }
+
+        footer:hover h3::after {
+            width: 100%;
+        }
+
+        footer a {
+            transition: all var(--transition);
+            position: relative;
+        }
+
+        footer a::before {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-gold);
+            transition: width 0.3s ease-out;
+        }
+
+        footer a:hover::before {
+            width: 100%;
+        }
+
+        footer a:hover {
+            color: var(--accent-gold);
+            padding-left: 4px;
+        }
+
+        /* Section Title Styling */
+        section h2 {
+            position: relative;
+            animation: fadeInUp 1s ease-out backwards;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-gold), transparent);
+            border-radius: 2px;
+        }
+
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Utility Classes */
+        .glow-effect {
+            animation: glow-pulse 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-black text-white">
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 px-6 py-6 z-50 transition-all duration-300" style="background: rgba(10, 10, 10, 0); backdrop-filter: none;">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center">
+                <img src="logo.png" alt="Z&Z Car Rental" class="h-24 w-auto hover:opacity-80 transition-opacity">
+            </div>
+            <ul class="nav-links hidden lg:flex gap-12 list-none items-center">
+                <li><a href="#home" class="text-white text-sm font-medium hover:text-amber-500 transition-colors relative">Home</a></li>
+                <li><a href="#fleet-section" class="text-white text-sm font-medium hover:text-amber-500 transition-colors relative">Our Fleet</a></li>
+                <li><a href="#services-section" class="text-white text-sm font-medium hover:text-amber-500 transition-colors relative">Services</a></li>
+                <li><a href="#about" class="text-white text-sm font-medium hover:text-amber-500 transition-colors relative">About Us</a></li>
+                <li><a href="#contact" class="text-white text-sm font-medium hover:text-amber-500 transition-colors relative">Contact</a></li>
+                <li><button class="cta-contact" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">Contact Us</button></li>
+            </ul>
+            <button class="menu-toggle lg:hidden text-white text-2xl">☰</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden pt-12" style="background-image: url('hero-bg.png'); background-attachment: fixed; background-position: center; background-size: cover; background-repeat: no-repeat;">
+        <!-- Dark Gradient Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-b from-black/50 via-black/40 to-black/60 z-0"></div>
+
+        <!-- Animated Light Rays -->
+        <div class="absolute inset-0 opacity-20 pointer-events-none z-1">
+            <div class="absolute top-0 left-1/4 w-96 h-96 bg-amber-900 rounded-full mix-blend-screen filter blur-3xl opacity-30 animate-pulse"></div>
+        </div>
+
+        <!-- Content Overlay -->
+        <div class="hero-content relative z-10 text-center px-6 max-w-3xl fade-in-up">
+            <h1 class="hero-title text-white mb-8 drop-shadow-2xl">
+                <span class="block mb-3">DRIVE</span>
+                <span class="block">BEYOND ORDINARY</span>
+            </h1>
+            <p class="text-gray-200 text-xl mb-10 leading-relaxed drop-shadow-lg max-w-xl mx-auto">
+                Your journey deserves more than an ordinary ride. Discover unparalleled comfort, timeless style, and ultimate freedom with Z&Z Car Rental.
+            </p>
+            <div class="flex gap-5 justify-center flex-wrap mb-20 fade-in-scale">
+                <button class="cta-primary" onclick="document.getElementById('fleet-section').scrollIntoView({behavior: 'smooth'})">Explore Our Fleet</button>
+                <button class="cta-secondary" onclick="document.getElementById('booking-section').scrollIntoView({behavior: 'smooth'})">Book Your Ride</button>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="scroll-indicator absolute bottom-10 left-1/2 transform -translate-x-1/2 bounce-anim z-20">
+            <svg class="w-7 h-7 stroke-amber-500 fill-none drop-shadow" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 5v14M19 18l-7 7-7-7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="booking-section" class="bg-gradient-to-b from-slate-950 to-black py-20 border-t border-b border-gray-800 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-30 pointer-events-none">
+            <div class="absolute top-20 left-10 w-72 h-72 bg-amber-900 rounded-full mix-blend-screen filter blur-3xl opacity-20"></div>
+            <div class="absolute bottom-20 right-10 w-72 h-72 bg-amber-900 rounded-full mix-blend-screen filter blur-3xl opacity-20"></div>
+        </div>
+        <div class="max-w-4xl mx-auto px-6 relative z-10">
+            <h2 class="display-font text-5xl mb-4 text-center text-white">Find Your Perfect Vehicle</h2>
+            <p class="text-center text-gray-400 mb-12">Select your preferred dates and vehicle type to check availability</p>
+            <form class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-4 bg-gradient-to-br from-black via-slate-900 to-black p-8 rounded-lg border border-gray-800" onsubmit="handleBooking(event)">
+                <div class="flex flex-col">
+                    <label class="text-xs font-bold mb-3 text-amber-400 uppercase tracking-widest">Pickup Location</label>
+                    <input type="text" id="pickup" placeholder="Enter location" class="px-4 py-3 border border-gray-700 bg-slate-900 text-white placeholder-gray-500 rounded hover:border-amber-500 focus:border-amber-500 transition-all" required>
+                </div>
+                <div class="flex flex-col">
+                    <label class="text-xs font-bold mb-3 text-amber-400 uppercase tracking-widest">Drop-off Location</label>
+                    <input type="text" id="dropoff" placeholder="Enter location" class="px-4 py-3 border border-gray-700 bg-slate-900 text-white placeholder-gray-500 rounded hover:border-amber-500 focus:border-amber-500 transition-all" required>
+                </div>
+                <div class="flex flex-col">
+                    <label class="text-xs font-bold mb-3 text-amber-400 uppercase tracking-widest">Pickup Date</label>
+                    <input type="date" id="pickup-date" class="px-4 py-3 border border-gray-700 bg-slate-900 text-white rounded hover:border-amber-500 focus:border-amber-500 transition-all" required>
+                </div>
+                <div class="flex flex-col">
+                    <label class="text-xs font-bold mb-3 text-amber-400 uppercase tracking-widest">Pickup Time</label>
+                    <input type="time" id="pickup-time" class="px-4 py-3 border border-gray-700 bg-slate-900 text-white rounded hover:border-amber-500 focus:border-amber-500 transition-all" required>
+                </div>
+                <div class="flex flex-col">
+                    <label class="text-xs font-bold mb-3 text-amber-400 uppercase tracking-widest">Return Date</label>
+                    <input type="date" id="return-date" class="px-4 py-3 border border-gray-700 bg-slate-900 text-white rounded hover:border-amber-500 focus:border-amber-500 transition-all" required>
+                </div>
+                <div class="flex flex-col">
+                    <label class="text-xs font-bold mb-3 text-amber-400 uppercase tracking-widest">Return Time</label>
+                    <input type="time" id="return-time" class="px-4 py-3 border border-gray-700 bg-slate-900 text-white rounded hover:border-amber-500 focus:border-amber-500 transition-all" required>
+                </div>
+                <div class="flex flex-col">
+                    <label class="text-xs font-bold mb-3 text-amber-400 uppercase tracking-widest">Vehicle Preference</label>
+                    <select id="vehicle-pref" class="px-4 py-3 border border-gray-700 bg-slate-900 text-white rounded hover:border-amber-500 focus:border-amber-500 transition-all">
+                        <option value="">Any Vehicle</option>
+                        <option value="Economy">Compact Economy</option>
+                        <option value="Sedan">Executive Sedan</option>
+                        <option value="SUV">Premium SUV</option>
+                    </select>
+                </div>
+                <button type="submit" class="lg:col-span-3 md:col-span-2 cta-primary">Check Availability</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services-section" class="bg-gradient-to-b from-slate-950 to-black py-32 px-6 border-t border-gray-800 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20 pointer-events-none">
+            <div class="absolute top-0 left-1/2 w-96 h-96 bg-amber-900 rounded-full mix-blend-screen filter blur-3xl opacity-30 -translate-x-1/2"></div>
+        </div>
+        <div class="max-w-5xl mx-auto relative z-10">
+            <h2 class="display-font text-5xl mb-6 text-center text-white">Our Premium Services</h2>
+            <p class="text-center text-gray-400 mb-16 text-lg">Comprehensive solutions for all your automotive needs</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="service-card">
+                    <div class="text-6xl mb-6 text-amber-500 transform transition-transform hover:scale-110">🚗</div>
+                    <h3 class="display-font text-2xl text-white mb-4">Premium Rentals</h3>
+                    <p class="text-gray-400 leading-relaxed">Premium vehicles available for daily, weekly, or monthly rentals. Choose from our curated fleet of luxury cars with impeccable service.</p>
+                </div>
+                <div class="service-card">
+                    <div class="text-6xl mb-6 text-amber-500 transform transition-transform hover:scale-110">🛡️</div>
+                    <h3 class="display-font text-2xl text-white mb-4">Insurance & Protection</h3>
+                    <p class="text-gray-400 leading-relaxed">Comprehensive insurance coverage and damage protection options available for all our vehicles, ensuring complete peace of mind.</p>
+                </div>
+                <div class="service-card">
+                    <div class="text-6xl mb-6 text-amber-500 transform transition-transform hover:scale-110">🎯</div>
+                    <h3 class="display-font text-2xl text-white mb-4">24/7 Support</h3>
+                    <p class="text-gray-400 leading-relaxed">Round-the-clock customer support and roadside assistance for peace of mind during your journey. Always there for you.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fleet Section -->
+    <section id="fleet-section" class="py-32 px-6 max-w-7xl mx-auto relative">
+        <div class="text-center mb-16">
+            <h2 class="display-font text-5xl text-white mb-4">Our Premium Fleet</h2>
+            <p class="text-gray-400 text-lg max-w-2xl mx-auto">Carefully curated selection of luxury vehicles for every occasion</p>
+        </div>
+        <div class="flex flex-col lg:flex-row justify-between items-center gap-8 mb-16">
+            <div class="flex gap-3 flex-wrap justify-center lg:justify-start w-full lg:w-auto">
+                <button class="filter-btn active" data-filter="all">All Vehicles</button>
+                <button class="filter-btn" data-filter="Economy">Economy</button>
+                <button class="filter-btn" data-filter="Sedan">Sedan</button>
+                <button class="filter-btn" data-filter="SUV">SUV</button>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10" id="fleet-grid">
+            <!-- Vehicles populated by JavaScript -->
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="bg-gradient-to-b from-black to-slate-950 py-32 px-6 border-t border-gray-800 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20 pointer-events-none">
+            <div class="absolute bottom-20 right-10 w-96 h-96 bg-amber-900 rounded-full mix-blend-screen filter blur-3xl opacity-30"></div>
+        </div>
+        <div class="max-w-5xl mx-auto relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="display-font text-5xl mb-8 text-white">Premium Service Excellence</h2>
+                    <p class="text-gray-300 mb-6 leading-relaxed text-lg">Z&Z Car Rental has been delivering luxury transportation experiences for over a decade. We believe that every journey should be exceptional, comfortable, and unforgettable.</p>
+                    <p class="text-gray-400 mb-10 leading-relaxed">Our fleet of meticulously maintained vehicles, combined with our unwavering commitment to customer service, makes us the premier choice for discerning travelers.</p>
+                    <div class="space-y-5">
+                        <div class="flex gap-5 items-start group">
+                            <span class="text-amber-500 text-2xl flex-shrink-0 group-hover:scale-125 transition-transform">✓</span>
+                            <div>
+                                <strong class="text-white block text-lg">Premium Fleet</strong>
+                                <p class="text-gray-400 text-sm mt-2">Newest vehicles, impeccably maintained with 5-star comfort</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-5 items-start group">
+                            <span class="text-amber-500 text-2xl flex-shrink-0 group-hover:scale-125 transition-transform">✓</span>
+                            <div>
+                                <strong class="text-white block text-lg">24/7 Support</strong>
+                                <p class="text-gray-400 text-sm mt-2">Round-the-clock customer assistance and roadside help</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-5 items-start group">
+                            <span class="text-amber-500 text-2xl flex-shrink-0 group-hover:scale-125 transition-transform">✓</span>
+                            <div>
+                                <strong class="text-white block text-lg">Flexible Bookings</strong>
+                                <p class="text-gray-400 text-sm mt-2">Easy modifications, cancellations, and extensions anytime</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image-box h-96 flex items-center justify-center text-8xl">🏎️</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <div class="absolute top-0 right-1/4 w-96 h-96 bg-amber-900 rounded-full mix-blend-screen filter blur-3xl opacity-30"></div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 py-16 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+                <div>
+                    <h3 class="display-font text-xl text-amber-400 mb-6 tracking-wide">Z&Z Car Rental</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Your gateway to luxury automotive experiences with premium vehicles and world-class service.</p>
+                    <div class="mt-6 flex gap-4">
+                        <a href="#" class="inline-block p-2 bg-gray-800 hover:bg-amber-500 rounded transition-all">📱</a>
+                        <a href="#" class="inline-block p-2 bg-gray-800 hover:bg-amber-500 rounded transition-all">📧</a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="display-font text-lg text-amber-400 mb-6 tracking-wide">Navigation</h3>
+                    <ul class="space-y-3 text-gray-400 text-sm">
+                        <li><a href="#home" class="hover:text-amber-500 transition-colors inline-block">→ Home</a></li>
+                        <li><a href="#fleet-section" class="hover:text-amber-500 transition-colors inline-block">→ Our Fleet</a></li>
+                        <li><a href="#services-section" class="hover:text-amber-500 transition-colors inline-block">→ Services</a></li>
+                        <li><a href="#about" class="hover:text-amber-500 transition-colors inline-block">→ About Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="display-font text-lg text-amber-400 mb-6 tracking-wide">Our Location</h3>
+                    <div class="space-y-3 text-gray-400 text-sm">
+                        <p class="flex items-center gap-2">📍 <span>San Vicente, Santo Tomas<br/>Batangas, Philippines</span></p>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="display-font text-lg text-amber-400 mb-6 tracking-wide">Get In Touch</h3>
+                    <ul class="space-y-3 text-gray-400 text-sm">
+                        <li><a href="tel:7579876" class="flex items-center gap-2 hover:text-amber-500 transition-colors">📞 7579876</a></li>
+                        <li><a href="tel:09610667176" class="flex items-center gap-2 hover:text-amber-500 transition-colors">📱 09610667176</a></li>
+                        <li><a href="mailto:book.zzcarrental@gmail.com" class="flex items-center gap-2 hover:text-amber-500 transition-colors">✉️ book.zzcarrental@gmail.com</a></li>
+                        <li><a href="https://www.facebook.com/profile.php?id=61595236508701" target="_blank" class="flex items-center gap-2 hover:text-amber-500 transition-colors">f Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-10 text-center">
+                <p class="text-gray-500 text-sm mb-3">Premium Luxury Car Rental Services</p>
+                <p class="text-gray-600 text-xs">&copy; 2024 Z&Z Car Rental. All rights reserved. | Designed for Excellence</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Vehicle Detail Modal -->
+    <div class="modal" id="vehicleModal">
+        <div class="modal-content">
+            <button class="absolute top-6 right-6 text-white text-4xl hover:text-amber-500 transition-all transform hover:scale-110" onclick="closeModal()">×</button>
+            <div class="mb-8">
+                <div class="text-xs text-amber-400 font-bold uppercase tracking-widest mb-3" id="modal-category"></div>
+                <h2 class="display-font text-5xl text-white" id="modal-title"></h2>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 mb-8">
+                <div class="h-80 bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center text-7xl rounded-lg border-2 border-gray-700 overflow-hidden" id="modal-image"></div>
+                <div class="space-y-5">
+                    <div class="border-b border-gray-700 pb-5 group">
+                        <div class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-2">Transmission</div>
+                        <div class="text-white text-lg group-hover:text-amber-400 transition-colors" id="modal-transmission"></div>
+                    </div>
+                    <div class="border-b border-gray-700 pb-5 group">
+                        <div class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-2">Passengers</div>
+                        <div class="text-white text-lg group-hover:text-amber-400 transition-colors" id="modal-passengers"></div>
+                    </div>
+                    <div class="border-b border-gray-700 pb-5 group">
+                        <div class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-2">Fuel Type</div>
+                        <div class="text-white text-lg group-hover:text-amber-400 transition-colors" id="modal-fuel"></div>
+                    </div>
+                    <div class="border-b border-gray-700 pb-5 group">
+                        <div class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-2">Daily Rate</div>
+                        <div class="text-white text-2xl font-bold text-amber-400" id="modal-price"></div>
+                    </div>
+                </div>
+            </div>
+            <p class="text-gray-300 mb-8 leading-relaxed text-lg" id="modal-description"></p>
+            <div class="mb-10">
+                <h4 class="text-sm font-bold text-amber-400 uppercase tracking-widest mb-5">Premium Features & Amenities</h4>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-3" id="modal-features"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-4 pt-6 border-t border-gray-700">
+                <button class="cta-secondary" onclick="closeModal()">Close</button>
+                <button class="cta-primary" onclick="bookVehicle()">Book Now</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const vehicles = [
+            {
+                id: 1,
+                name: "Compact Economy",
+                category: "Economy",
+                emoji: "🚗",
+                transmission: "Automatic",
+                passengers: 5,
+                fuel: "Petrol",
+                price: "₱1,750/day",
+                description: "Perfect for city driving and budget-conscious travelers. Fuel-efficient and easy to maneuver.",
+                features: ["Bluetooth", "USB Charging", "Air Conditioning", "Power Steering"]
+            },
+            {
+                id: 2,
+                name: "Executive Sedan",
+                category: "Sedan",
+                emoji: "🚙",
+                image: "changan.jpg",
+                transmission: "Automatic",
+                passengers: 5,
+                fuel: "Diesel",
+                price: "₱3,250/day",
+                description: "Sophisticated and comfortable sedan for business and leisure travel. Premium interior with modern amenities.",
+                features: ["Leather Seats", "Cruise Control", "Bluetooth", "Backup Camera", "Premium Sound System"]
+            },
+            {
+                id: 3,
+                name: "Premium SUV",
+                category: "SUV",
+                emoji: "🚐",
+                transmission: "Automatic",
+                passengers: 7,
+                fuel: "Diesel",
+                price: "₱4,250/day",
+                description: "Spacious and commanding presence. Ideal for families and group travel with enhanced comfort and safety.",
+                features: ["All-Wheel Drive", "Leather Interior", "Panoramic Sunroof", "360° Camera", "Advanced Safety"]
+            }
+        ];
+
+        let currentFilter = 'all';
+        let selectedVehicle = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderFleet();
+            setupFilterButtons();
+            setupNavbar();
+            setMinDates();
+        });
+
+        function renderFleet(filter = 'all') {
+            const grid = document.getElementById('fleet-grid');
+            grid.innerHTML = '';
+
+            const filtered = filter === 'all' ? vehicles : vehicles.filter(v => v.category === filter);
+
+            filtered.forEach(vehicle => {
+                const card = document.createElement('div');
+                card.className = 'vehicle-card';
+                card.innerHTML = `
+                    <div class="vehicle-image">${vehicle.image ? `<img src="${vehicle.image}" alt="${vehicle.name}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">` : vehicle.emoji}</div>
+                    <div class="p-6">
+                        <div class="text-xs text-amber-500 font-bold uppercase tracking-widest mb-2">${vehicle.category}</div>
+                        <div class="display-font text-2xl text-white mb-2">${vehicle.name}</div>
+                        <div class="grid grid-cols-2 gap-4 mb-4 text-sm text-gray-400">
+                            <div>
+                                <span class="font-bold text-white block">Transmission</span>
+                                <span>${vehicle.transmission}</span>
+                            </div>
+                            <div>
+                                <span class="font-bold text-white block">Passengers</span>
+                                <span>${vehicle.passengers}</span>
+                            </div>
+                            <div>
+                                <span class="font-bold text-white block">Fuel</span>
+                                <span>${vehicle.fuel}</span>
+                            </div>
+                        </div>
+                        <div class="display-font text-3xl text-amber-500 mb-4">${vehicle.price}</div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button class="vehicle-btn" onclick="viewDetails(${vehicle.id})">View Details</button>
+                            <button class="vehicle-btn book" onclick="bookVehicleById(${vehicle.id})">Book Now</button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function setupFilterButtons() {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentFilter = btn.dataset.filter;
+                    renderFleet(currentFilter);
+                });
+            });
+        }
+
+        function setupNavbar() {
+            window.addEventListener('scroll', () => {
+                const navbar = document.getElementById('navbar');
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+        }
+
+        function setMinDates() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('pickup-date').min = today;
+            document.getElementById('return-date').min = today;
+        }
+
+        function viewDetails(vehicleId) {
+            selectedVehicle = vehicles.find(v => v.id === vehicleId);
+            if (!selectedVehicle) return;
+
+            document.getElementById('modal-category').textContent = selectedVehicle.category;
+            document.getElementById('modal-title').textContent = selectedVehicle.name;
+            if (selectedVehicle.image) {
+                document.getElementById('modal-image').innerHTML = `<img src="${selectedVehicle.image}" alt="${selectedVehicle.name}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">`;
+            } else {
+                document.getElementById('modal-image').textContent = selectedVehicle.emoji;
+            }
+            document.getElementById('modal-transmission').textContent = selectedVehicle.transmission;
+            document.getElementById('modal-passengers').textContent = `${selectedVehicle.passengers} passengers`;
+            document.getElementById('modal-fuel').textContent = selectedVehicle.fuel;
+            document.getElementById('modal-price').textContent = selectedVehicle.price;
+            document.getElementById('modal-description').textContent = selectedVehicle.description;
+
+            const featuresHtml = selectedVehicle.features.map(f => `<div class="feature-tag">${f}</div>`).join('');
+            document.getElementById('modal-features').innerHTML = featuresHtml;
+
+            document.getElementById('vehicleModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('vehicleModal').classList.remove('active');
+            selectedVehicle = null;
+        }
+
+        function bookVehicle() {
+            if (!selectedVehicle) return;
+            handleBookingSubmit(selectedVehicle.name);
+        }
+
+        function bookVehicleById(vehicleId) {
+            const vehicle = vehicles.find(v => v.id === vehicleId);
+            if (vehicle) {
+                handleBookingSubmit(vehicle.name);
+            }
+        }
+
+        function handleBookingSubmit(vehicleName) {
+            document.getElementById('vehicle-pref').value = vehicleName;
+            document.getElementById('booking-section').scrollIntoView({ behavior: 'smooth' });
+            closeModal();
+        }
+
+        function handleBooking(event) {
+            event.preventDefault();
+
+            const pickup = document.getElementById('pickup').value;
+            const dropoff = document.getElementById('dropoff').value;
+            const pickupDate = document.getElementById('pickup-date').value;
+            const pickupTime = document.getElementById('pickup-time').value;
+            const returnDate = document.getElementById('return-date').value;
+            const returnTime = document.getElementById('return-time').value;
+            const vehiclePref = document.getElementById('vehicle-pref').value;
+
+            const bookingDetails = `Booking Request:
+- Pickup: ${pickup} on ${pickupDate} at ${pickupTime}
+- Drop-off: ${dropoff} on ${returnDate} at ${returnTime}
+- Vehicle: ${vehiclePref || 'Any available'}
+
+Your booking request has been submitted. Our team will confirm your reservation shortly.`;
+
+            alert(bookingDetails);
+            event.target.reset();
+        }
+
+        document.getElementById('vehicleModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('vehicleModal')) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
