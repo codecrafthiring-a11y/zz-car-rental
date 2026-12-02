@@ -198,11 +198,13 @@ function handleBooking(event) {
     const returnDate = document.getElementById('return-date').value;
     const returnTime = document.getElementById('return-time').value;
     const vehiclePref = document.getElementById('vehicle-pref').value;
+    const driverPref = document.getElementById('driver-pref').value;
 
     const bookingDetails = `Booking Request:
 - Pickup: ${pickup} on ${pickupDate} at ${pickupTime}
 - Drop-off: ${dropoff} on ${returnDate} at ${returnTime}
-- Vehicle: ${vehiclePref || 'Any available'}`;
+- Vehicle: ${vehiclePref || 'Any available'}
+- Driver Service: ${driverPref || 'Not specified'}`;
 
     const emailSubject = 'Z&Z Car Rental - Booking Request';
     const emailBody = encodeURIComponent(bookingDetails);
