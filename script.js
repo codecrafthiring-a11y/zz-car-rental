@@ -29,6 +29,7 @@ const vehicles = [
         name: "Nissan NV350 Urvan",
         category: "Van",
         emoji: "🚐",
+        image: "nissan-urvan.jpg",
         transmission: "Automatic",
         passengers: "15-18",
         fuel: "Diesel",
