@@ -189,25 +189,13 @@ function handleBookingSubmit(vehicleName) {
 }
 
 function handleBooking(event) {
-    alert('✓ Booking submitted! We will contact you shortly.');
+    alert('✓ Booking submitted! Opening Messenger to chat with us.');
+    setTimeout(() => {
+        window.location.href = 'https://m.me/61595236508701';
+    }, 500);
     return true;
-
-    const pickup = document.getElementById('pickup').value;
-    const dropoff = document.getElementById('dropoff').value;
-    const pickupDate = document.getElementById('pickup-date').value;
-    const pickupTime = document.getElementById('pickup-time').value;
-    const returnDate = document.getElementById('return-date').value;
-    const returnTime = document.getElementById('return-time').value;
-    const vehiclePref = document.getElementById('vehicle-pref').value;
-    const driverPref = document.getElementById('driver-pref').value;
-
-    const bookingDetails = `Booking Request:
-- Pickup: ${pickup} on ${pickupDate} at ${pickupTime}
-- Drop-off: ${dropoff} on ${returnDate} at ${returnTime}
-- Vehicle: ${vehiclePref || 'Any available'}
-- Driver Service: ${driverPref || 'Not specified'}`;
-
 }
+
 
 document.getElementById('vehicleModal').addEventListener('click', (e) => {
     if (e.target === document.getElementById('vehicleModal')) {
