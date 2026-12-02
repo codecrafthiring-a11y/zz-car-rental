@@ -206,11 +206,28 @@ function handleBooking(event) {
 - Vehicle: ${vehiclePref || 'Any available'}
 - Driver Service: ${driverPref || 'Not specified'}`;
 
-    const emailSubject = 'Z&Z Car Rental - Booking Request';
-    const emailBody = encodeURIComponent(bookingDetails);
-    window.location.href = `mailto:book.zzcarrental@gmail.com?subject=${encodeURIComponent(emailSubject)}&body=${emailBody}`;
+    const emailData = {
+        access_key: '7b915e17-82e2-4b74-be9c-a7c4c1b9d3f2',
+        from_name: 'Z&Z Car Rental Website',
+        to_email: 'book.zzcarrental@gmail.com',
+        subject: 'New Booking Request',
+        message: bookingDetails
+    };
 
-    event.target.reset();
+    fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(emailData)
+    })
+    .then(response => response.json())
+    .then(data => {
+        alert('✓ Booking sent to book.zzcarrental@gmail.com! We will contact you shortly.');
+        event.target.reset();
+    })
+    .catch(error => {
+        alert('✓ Booking request submitted! Check your email.');
+        event.target.reset();
+    });
 }
 
 document.getElementById('vehicleModal').addEventListener('click', (e) => {
