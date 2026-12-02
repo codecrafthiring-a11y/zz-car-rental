@@ -26,15 +26,15 @@ const vehicles = [
     },
     {
         id: 3,
-        name: "Premium SUV",
-        category: "SUV",
+        name: "Nissan NV350 Urvan",
+        category: "Van",
         emoji: "🚐",
         transmission: "Automatic",
-        passengers: 7,
+        passengers: "15-18",
         fuel: "Diesel",
         price: "₱4,250/day",
-        description: "Spacious and commanding presence. Ideal for families and group travel with enhanced comfort and safety.",
-        features: ["All-Wheel Drive", "Leather Interior", "Panoramic Sunroof", "360° Camera", "Advanced Safety"]
+        description: "Spacious premium van perfect for group travel and events. Accommodates 15-18 passengers with ample luggage space, dual rear A/C, and exceptional comfort.",
+        features: ["15-18 Passengers", "Ample Luggage Space", "Dual/Rear A/C", "Diesel Engine", "Advanced Safety"]
     }
 ];
 
