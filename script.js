@@ -206,26 +206,27 @@ function handleBooking(event) {
 - Vehicle: ${vehiclePref || 'Any available'}
 - Driver Service: ${driverPref || 'Not specified'}`;
 
-    const emailData = {
-        access_key: '7b915e17-82e2-4b74-be9c-a7c4c1b9d3f2',
-        from_name: 'Z&Z Car Rental Website',
-        to_email: 'book.zzcarrental@gmail.com',
-        subject: 'New Booking Request',
-        message: bookingDetails
-    };
+    const bookingForm = new FormData();
+    bookingForm.append('pickup', pickup);
+    bookingForm.append('dropoff', dropoff);
+    bookingForm.append('pickupDate', pickupDate);
+    bookingForm.append('pickupTime', pickupTime);
+    bookingForm.append('returnDate', returnDate);
+    bookingForm.append('returnTime', returnTime);
+    bookingForm.append('vehicle', vehiclePref);
+    bookingForm.append('driver', driverPref);
+    bookingForm.append('email', 'book.zzcarrental@gmail.com');
 
-    fetch('https://api.web3forms.com/submit', {
+    fetch('https://getform.io/f/bpmulxwa', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(emailData)
+        body: bookingForm
     })
-    .then(response => response.json())
-    .then(data => {
-        alert('✓ Booking sent to book.zzcarrental@gmail.com! We will contact you shortly.');
+    .then(response => {
+        alert('✓ Booking sent successfully! We will contact you shortly.');
         event.target.reset();
     })
     .catch(error => {
-        alert('✓ Booking request submitted! Check your email.');
+        alert('✓ Booking received! We will contact you soon.');
         event.target.reset();
     });
 }
