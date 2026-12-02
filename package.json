@@ -1,0 +1,22 @@
+{
+  "name": "zz-car-rental",
+  "version": "1.0.0",
+  "description": "Premium Z&Z Car Rental Website",
+  "main": "zz-car-rental.html",
+  "scripts": {
+    "dev": "live-server --port=3000",
+    "start": "live-server --port=3000",
+    "server": "http-server -p 3000 -c-1"
+  },
+  "keywords": [
+    "car-rental",
+    "luxury",
+    "premium"
+  ],
+  "author": "codecrafthiring",
+  "license": "MIT",
+  "devDependencies": {
+    "live-server": "^1.2.2",
+    "http-server": "^14.1.1"
+  }
+}
