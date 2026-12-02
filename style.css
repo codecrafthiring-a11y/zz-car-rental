@@ -803,6 +803,390 @@ html {
     scroll-behavior: smooth;
 }
 
+/* Mobile Optimization */
+@media (max-width: 768px) {
+    * {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+        font-size: 15px;
+    }
+
+    /* Navigation Mobile */
+    nav {
+        padding: 1rem !important;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .nav-links.mobile-open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(10, 10, 10, 0.98);
+        backdrop-filter: blur(20px);
+        padding: 1.5rem;
+        gap: 1rem;
+        list-style: none;
+    }
+
+    .nav-links.mobile-open li {
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 1rem;
+    }
+
+    .nav-links.mobile-open li:last-child {
+        border-bottom: none;
+    }
+
+    .menu-toggle {
+        display: block !important;
+    }
+
+    /* Hero Mobile */
+    .hero-title {
+        font-size: clamp(2.5rem, 8vw, 4rem);
+        letter-spacing: -1px;
+    }
+
+    .hero-title .block {
+        margin-bottom: 0.5rem;
+    }
+
+    .cta-primary, .cta-secondary {
+        padding: 0.85rem 2rem;
+        font-size: 0.9rem;
+        min-height: 48px;
+        min-width: 48px;
+    }
+
+    .cta-contact {
+        padding: 0.7rem 1.4rem;
+        font-size: 0.85rem;
+        min-height: 44px;
+    }
+
+    /* Button sizing for touch */
+    button {
+        min-height: 48px;
+        min-width: 48px;
+    }
+
+    /* Forms Mobile */
+    input, select {
+        font-size: 16px;
+        padding: 0.75rem !important;
+        min-height: 48px;
+    }
+
+    .filter-btn {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.85rem;
+        min-height: 44px;
+    }
+
+    /* Cards Mobile */
+    .vehicle-card {
+        border-radius: 6px;
+    }
+
+    .vehicle-image {
+        height: 180px;
+    }
+
+    .vehicle-card:hover {
+        transform: translateY(-8px);
+    }
+
+    .vehicle-btn {
+        padding: 0.75rem;
+        min-height: 44px;
+    }
+
+    /* Section spacing mobile */
+    section {
+        padding-top: 3rem !important;
+        padding-bottom: 3rem !important;
+    }
+
+    h1, h2 {
+        margin-bottom: 1rem !important;
+    }
+
+    /* Services Mobile */
+    .service-card {
+        padding: 1.5rem;
+        border-radius: 6px;
+    }
+
+    .service-card h3 {
+        font-size: 1.3rem;
+    }
+
+    /* Modal Mobile */
+    .modal {
+        padding: 1rem;
+    }
+
+    .modal-content {
+        max-width: 95vw;
+        padding: 1.5rem;
+        border-radius: 8px;
+    }
+
+    .modal-content h2 {
+        font-size: 2rem;
+    }
+
+    /* About Section Mobile */
+    .about-image-box {
+        height: 280px;
+        font-size: 5rem;
+    }
+
+    /* Footer Mobile */
+    footer {
+        padding: 2rem 1rem !important;
+    }
+
+    footer h3 {
+        font-size: 1rem;
+    }
+
+    footer a {
+        font-size: 0.9rem;
+    }
+
+    /* Scroll Indicator Mobile */
+    .scroll-indicator {
+        bottom: 1rem;
+    }
+
+    .scroll-indicator svg {
+        width: 1.5rem;
+        height: 1.5rem;
+    }
+
+    /* Grid adjustments */
+    .grid {
+        gap: 1rem !important;
+    }
+
+    /* Flex gap adjustments */
+    .gap-4 {
+        gap: 1rem !important;
+    }
+
+    .gap-5 {
+        gap: 1rem !important;
+    }
+
+    .gap-8 {
+        gap: 1.5rem !important;
+    }
+
+    .gap-10 {
+        gap: 1.5rem !important;
+    }
+
+    .gap-12 {
+        gap: 1rem !important;
+    }
+
+    /* Padding adjustments */
+    .p-6 {
+        padding: 1.25rem !important;
+    }
+
+    .p-8 {
+        padding: 1.5rem !important;
+    }
+
+    /* Text sizing */
+    .text-5xl {
+        font-size: 2rem !important;
+    }
+
+    .text-6xl {
+        font-size: 3rem !important;
+    }
+
+    .text-7xl {
+        font-size: 3.5rem !important;
+    }
+
+    .text-8xl {
+        font-size: 4rem !important;
+    }
+
+    .text-2xl {
+        font-size: 1.3rem !important;
+    }
+
+    .text-xl {
+        font-size: 1.1rem !important;
+    }
+
+    .text-lg {
+        font-size: 1rem !important;
+    }
+
+    /* Max width adjustments */
+    .max-w-5xl, .max-w-4xl, .max-w-7xl {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    /* Hero overlay animations mobile */
+    .absolute {
+        display: none;
+    }
+
+    .hero-content {
+        padding: 1rem;
+    }
+
+    /* Label spacing mobile */
+    label {
+        font-size: 0.75rem !important;
+        margin-bottom: 0.5rem !important;
+    }
+
+    /* Feature tags mobile */
+    .feature-tag {
+        padding: 0.5rem 0.8rem;
+        font-size: 0.75rem;
+    }
+
+    /* Smooth transitions for touch devices */
+    * {
+        -webkit-touch-callout: none;
+    }
+
+    /* Prevent zoom on input focus */
+    input, select, textarea {
+        font-size: 16px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: clamp(2rem, 7vw, 3.5rem);
+    }
+
+    .cta-primary, .cta-secondary {
+        padding: 0.75rem 1.5rem;
+        font-size: 0.85rem;
+    }
+
+    .display-font {
+        font-size: 1.2rem;
+    }
+
+    section {
+        padding-top: 2rem !important;
+        padding-bottom: 2rem !important;
+    }
+
+    .vehicle-card {
+        margin-bottom: 1rem;
+    }
+
+    .grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Full-width modals on small screens */
+    .modal-content {
+        max-width: 100vw;
+        min-height: 50vh;
+    }
+
+    .modal-content h2 {
+        font-size: 1.5rem;
+    }
+
+    /* Better spacing for buttons */
+    .flex {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .flex.flex-row {
+        flex-direction: row;
+        gap: 0.5rem;
+    }
+
+    /* Typography optimization */
+    p {
+        line-height: 1.6;
+    }
+
+    /* Optimize modal grid */
+    .grid.grid-cols-2 {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Better footer layout */
+    footer .grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* Touch-friendly improvements */
+@media (hover: none) and (pointer: coarse) {
+    /* Remove hover effects on touch devices */
+    .vehicle-card:hover {
+        transform: translateY(-8px);
+    }
+
+    .cta-primary:hover {
+        transform: translateY(-3px);
+    }
+
+    /* Better button feedback on touch */
+    button:active {
+        transform: scale(0.98);
+    }
+
+    /* Larger click targets */
+    a, button {
+        min-height: 48px;
+        min-width: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Remove box shadows on touch for performance */
+    .vehicle-card:hover {
+        box-shadow: 0 15px 40px rgba(198, 164, 92, 0.2);
+    }
+}
+
+/* Landscape orientation adjustments */
+@media (max-height: 500px) {
+    section {
+        padding-top: 1.5rem !important;
+        padding-bottom: 1.5rem !important;
+    }
+
+    .hero-content {
+        margin-top: 2rem;
+        margin-bottom: 1rem;
+    }
+
+    .cta-primary, .cta-secondary {
+        padding: 0.6rem 1.5rem;
+    }
+}
+
 /* Utility Classes */
 .glow-effect {
     animation: glow-pulse 3s ease-in-out infinite;

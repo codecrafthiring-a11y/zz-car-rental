@@ -46,7 +46,33 @@ document.addEventListener('DOMContentLoaded', () => {
     setupFilterButtons();
     setupNavbar();
     setMinDates();
+    setupMobileMenu();
 });
+
+function setupMobileMenu() {
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+
+    if (menuToggle && navLinks) {
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('mobile-open');
+        });
+
+        // Close menu when a link is clicked
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('mobile-open');
+            });
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('nav')) {
+                navLinks.classList.remove('mobile-open');
+            }
+        });
+    }
+}
 
 function renderFleet(filter = 'all') {
     const grid = document.getElementById('fleet-grid');
