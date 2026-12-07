@@ -78,6 +78,25 @@
         </div>
     </section>
 
+    <!-- Fleet Section -->
+    <section id="fleet-section" class="py-32 px-6 max-w-7xl mx-auto relative">
+        <div class="text-center mb-16">
+            <h2 class="display-font text-5xl text-white mb-4">Our Premium Fleet</h2>
+            <p class="text-gray-400 text-lg max-w-2xl mx-auto">Carefully curated selection of luxury vehicles for every occasion</p>
+        </div>
+        <div class="flex flex-col lg:flex-row justify-between items-center gap-8 mb-16">
+            <div class="flex gap-3 flex-wrap justify-center lg:justify-start w-full lg:w-auto">
+                <button class="filter-btn active" data-filter="all">All Vehicles</button>
+                <button class="filter-btn" data-filter="Economy">Economy</button>
+                <button class="filter-btn" data-filter="Sedan">Sedan</button>
+                <button class="filter-btn" data-filter="Van">Van</button>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10" id="fleet-grid">
+            <!-- Vehicles populated by JavaScript -->
+        </div>
+    </section>
+
     <!-- Booking Section -->
     <section id="booking-section" class="bg-gradient-to-b from-slate-950 to-black py-20 border-t border-b border-gray-800 relative overflow-hidden">
         <div class="absolute inset-0 opacity-30 pointer-events-none">
@@ -131,6 +150,53 @@
                 </div>
                 <button type="submit" class="lg:col-span-3 md:col-span-2 cta-primary">Check Availability</button>
             </form>
+
+            <!-- Availability Calendar -->
+            <div class="zz-cal-card">
+                <div class="zz-cal-header">
+                    <div class="text-xs font-bold mb-3 text-amber-400 uppercase tracking-widest">Choose Your Dates</div>
+                    <h3 class="display-font text-3xl text-white mb-6">Availability Calendar</h3>
+                </div>
+
+                <div class="zz-cal-container">
+                    <!-- Navigation -->
+                    <div class="zz-cal-nav">
+                        <button class="zz-cal-nav-btn" id="zz-cal-prev" aria-label="Previous months">←</button>
+                        <div class="zz-cal-nav-info" id="zz-cal-month-display"></div>
+                        <button class="zz-cal-nav-btn" id="zz-cal-next" aria-label="Next months">→</button>
+                    </div>
+
+                    <!-- Calendars Grid -->
+                    <div class="zz-cal-grid">
+                        <div class="zz-cal-month" id="zz-cal-month-1"></div>
+                        <div class="zz-cal-month zz-cal-month-2" id="zz-cal-month-2"></div>
+                    </div>
+
+                    <!-- Hint/Status Line -->
+                    <div class="zz-cal-hint" id="zz-cal-hint">Click to select pickup date</div>
+
+                    <!-- Legend -->
+                    <div class="zz-cal-legend">
+                        <div class="zz-cal-legend-item">
+                            <div class="zz-cal-legend-swatch zz-cal-legend-selected"></div>
+                            <span>Selected Range</span>
+                        </div>
+                        <div class="zz-cal-legend-item">
+                            <div class="zz-cal-legend-swatch zz-cal-legend-booked"></div>
+                            <span>All Booked</span>
+                        </div>
+                        <div class="zz-cal-legend-item">
+                            <div class="zz-cal-legend-swatch zz-cal-legend-partial" style="position: relative;">
+                                <span style="position: absolute; bottom: -2px; left: 50%; transform: translateX(-50%); width: 4px; height: 4px; background: #EF4444; border-radius: 50%;"></span>
+                            </div>
+                            <span>Some Booked</span>
+                        </div>
+                    </div>
+
+                    <!-- Unavailable Vehicles List -->
+                    <div class="zz-cal-unavailable-info" id="zz-cal-unavailable-info"></div>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -159,25 +225,6 @@
                     <p class="text-gray-400 leading-relaxed">Round-the-clock customer support and roadside assistance for peace of mind during your journey. Always there for you.</p>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <!-- Fleet Section -->
-    <section id="fleet-section" class="py-32 px-6 max-w-7xl mx-auto relative">
-        <div class="text-center mb-16">
-            <h2 class="display-font text-5xl text-white mb-4">Our Premium Fleet</h2>
-            <p class="text-gray-400 text-lg max-w-2xl mx-auto">Carefully curated selection of luxury vehicles for every occasion</p>
-        </div>
-        <div class="flex flex-col lg:flex-row justify-between items-center gap-8 mb-16">
-            <div class="flex gap-3 flex-wrap justify-center lg:justify-start w-full lg:w-auto">
-                <button class="filter-btn active" data-filter="all">All Vehicles</button>
-                <button class="filter-btn" data-filter="Economy">Economy</button>
-                <button class="filter-btn" data-filter="Sedan">Sedan</button>
-                <button class="filter-btn" data-filter="Van">Van</button>
-            </div>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10" id="fleet-grid">
-            <!-- Vehicles populated by JavaScript -->
         </div>
     </section>
 
