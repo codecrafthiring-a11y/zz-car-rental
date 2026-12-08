@@ -36,6 +36,18 @@ const vehicles = [
         price: "₱4,250/day",
         description: "Spacious premium van perfect for group travel and events. Accommodates 15-18 passengers with ample luggage space, dual rear A/C, and exceptional comfort.",
         features: ["15-18 Passengers", "Ample Luggage Space", "Dual/Rear A/C", "Diesel Engine", "Advanced Safety"]
+    },
+    {
+        id: 4,
+        name: "RUSCO Suzuki Carry DA63T 4x4",
+        category: "Utility",
+        image: "rusco-suzuki.jpg",
+        transmission: "Manual",
+        passengers: 3,
+        fuel: "Diesel",
+        price: "₱2,250/day",
+        description: "Compact utility 4x4 multicab perfect for off-road adventures and cargo transportation. Rugged build with excellent traction and open-bed versatility.",
+        features: ["4x4 All-Wheel Drive", "Open Cargo Bed", "Manual Transmission", "Diesel Engine", "Compact & Maneuverable"]
     }
 ];
 
@@ -209,7 +221,8 @@ document.getElementById('vehicleModal').addEventListener('click', (e) => {
 const bookedDates = {
     'Economy': ['2024-12-20', '2024-12-21', '2024-12-25', '2025-01-05'],
     'Sedan': ['2024-12-18', '2024-12-19', '2025-01-02', '2025-01-03'],
-    'Van': ['2024-12-20', '2024-12-26', '2024-12-27', '2025-01-10']
+    'Van': ['2024-12-20', '2024-12-26', '2024-12-27', '2025-01-10'],
+    'Utility': ['2024-12-23', '2024-12-24', '2025-01-08']
 };
 
 const calendarState = {
